@@ -354,6 +354,35 @@ a {
     text-align: center;
 }
 
+/* ===== Search bar ===== */
+.search-bar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 32px;
+}
+
+.search-bar input,
+.search-bar select {
+    padding: 11px 14px;
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+
+.search-bar input {
+    flex: 1;
+    min-width: 0;
+}
+
+.search-bar input:focus,
+.search-bar select:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
 /* ===== Responsive ===== */
 @media (max-width: 768px) {
     .navbar-inner {

@@ -5,8 +5,13 @@ from .forms import ActorForm
 
 
 def all_actors_view(request: HttpRequest):
+    query = request.GET.get("q", "").strip()
+
     actors = Actor.objects.order_by("name")
-    return render(request, "actors/all_actors.html", {"actors": actors})
+    if query:
+        actors = actors.filter(name__icontains=query)
+
+    return render(request, "actors/all_actors.html", {"actors": actors, "query": query})
 
 
 def add_actor_view(request: HttpRequest):
@@ -22,6 +27,7 @@ def add_actor_view(request: HttpRequest):
         "form": form,
         "page_title": "Add Actor",
     })
+
 
 def actor_detail_view(request: HttpRequest, actor_id: int):
     actor = get_object_or_404(Actor, pk=actor_id)

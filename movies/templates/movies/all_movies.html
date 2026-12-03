@@ -1,0 +1,18 @@
+{% extends "main/base.html" %}
+
+{% block title %}Movies | MovieSpace{% endblock %}
+
+{% block content %}
+    <div class="page-header">
+        <h1>Movies</h1>
+        <a href="{% url 'movies:add_movie_view' %}" class="btn">+ Add Movie</a>
+    </div>
+
+    <div class="movies-grid">
+        {% for movie in movies %}
+            {% include "movies/partials/movie_card.html" %}
+        {% empty %}
+            <p class="empty">No movies yet. Add the first one! 🎬</p>
+        {% endfor %}
+    </div>
+{% endblock %}

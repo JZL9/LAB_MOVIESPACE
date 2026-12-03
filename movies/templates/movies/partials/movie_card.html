@@ -1,0 +1,8 @@
+<a href="#" class="movie-card">
+    <div class="movie-poster">
+        <img src="{{ movie.featured_image.url }}" alt="{{ movie.title }}">
+        <span class="age-badge">{{ movie.age_rating }}</span>
+    </div>
+    <h3>{{ movie.title }}</h3>
+    <p class="movie-meta">{{ movie.release_year }} · {{ movie.get_category_display }}</p>
+</a>

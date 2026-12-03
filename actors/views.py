@@ -1,0 +1,57 @@
+from django.shortcuts import render, redirect, get_object_or_404
+from django.http import HttpRequest
+from .models import Actor
+from .forms import ActorForm
+
+
+def all_actors_view(request: HttpRequest):
+    actors = Actor.objects.order_by("name")
+    return render(request, "actors/all_actors.html", {"actors": actors})
+
+
+def add_actor_view(request: HttpRequest):
+    if request.method == "POST":
+        form = ActorForm(request.POST, request.FILES)
+        if form.is_valid():
+            form.save()
+            return redirect("actors:all_actors_view")
+    else:
+        form = ActorForm()
+
+    return render(request, "actors/actor_form.html", {
+        "form": form,
+        "page_title": "Add Actor",
+    })
+
+def actor_detail_view(request: HttpRequest, actor_id: int):
+    actor = get_object_or_404(Actor, pk=actor_id)
+    movies = actor.movies.order_by("-release_year")
+    return render(request, "actors/actor_detail.html", {"actor": actor, "movies": movies})
+
+
+def update_actor_view(request: HttpRequest, actor_id: int):
+    actor = get_object_or_404(Actor, pk=actor_id)
+
+    if request.method == "POST":
+        form = ActorForm(request.POST, request.FILES, instance=actor)
+        if form.is_valid():
+            form.save()
+            return redirect("actors:actor_detail_view", actor_id=actor.id)
+    else:
+        form = ActorForm(instance=actor)
+
+    return render(request, "actors/actor_form.html", {
+        "form": form,
+        "actor": actor,
+        "page_title": f"Edit {actor.name}",
+    })
+
+
+def delete_actor_view(request: HttpRequest, actor_id: int):
+    actor = get_object_or_404(Actor, pk=actor_id)
+
+    if request.method == "POST":
+        actor.delete()
+        return redirect("actors:all_actors_view")
+
+    return render(request, "actors/actor_confirm_delete.html", {"actor": actor})

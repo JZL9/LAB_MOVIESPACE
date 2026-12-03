@@ -1,0 +1,38 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}MovieSpace{% endblock %}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'main/css/style.css' %}">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container navbar-inner">
+            <a href="{% url 'main:home_view' %}" class="logo">🎬 Movie<span>Space</span></a>
+
+            <nav class="nav-links">
+                <a href="{% url 'main:home_view' %}">Home</a>
+                <a href="#">Movies</a>
+                <a href="{% url 'actors:all_actors_view' %}">Actors</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container page">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <a href="{% url 'main:home_view' %}" class="logo">🎬 Movie<span>Space</span></a>
+            <p>Discover movies, explore casts and share your reviews.</p>
+            <p class="credit">Built with Django by Fahad Al-Otaibi · Tuwaiq Academy</p>
+        </div>
+    </footer>
+</body>
+</html>

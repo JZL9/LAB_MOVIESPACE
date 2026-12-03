@@ -1,0 +1,4 @@
+<a href="{% url 'actors:actor_detail_view' actor.id %}" class="actor-card">
+    <img src="{{ actor.avatar.url }}" alt="{{ actor.name }}">
+    <h3>{{ actor.name }}</h3>
+</a>

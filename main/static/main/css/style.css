@@ -461,6 +461,103 @@ a {
     background: rgba(245, 197, 24, 0.08);
 }
 
+/* ===== Movie detail ===== */
+.movie-detail {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 48px;
+    align-items: start;
+}
+
+.movie-detail-poster {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border-radius: var(--radius);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+}
+
+.movie-detail-info h1 {
+    font-size: 2.6rem;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.movie-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0 20px;
+}
+
+.movie-tags span {
+    padding: 4px 12px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+.movie-tags .tag-accent {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+.movie-description {
+    color: var(--muted);
+    margin-bottom: 28px;
+}
+
+.movie-detail-info h3 {
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+}
+
+/* ===== Cast list ===== */
+.cast-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+}
+
+.cast-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px;
+    border-radius: 999px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    transition: border-color 0.2s;
+}
+
+.cast-item:hover {
+    border-color: var(--accent);
+}
+
+.cast-item img {
+    width: 44px;
+    height: 44px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.cast-item span {
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+/* ===== Confirm poster ===== */
+.confirm-card .confirm-poster {
+    width: 120px;
+    height: 180px;
+    border-radius: 8px;
+}
+
+.actor-movies a:hover {
+    color: var(--accent);
+}
+
 /* ===== Responsive ===== */
 @media (max-width: 768px) {
     .navbar-inner {
@@ -487,6 +584,15 @@ a {
 
     .detail-actions {
         justify-content: center;
+    }
+
+    .movie-detail {
+        grid-template-columns: 1fr;
+    }
+
+    .movie-detail-poster {
+        max-width: 260px;
+        margin: 0 auto;
     }
 }
 

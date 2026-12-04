@@ -14,7 +14,7 @@
             {% if movies %}
                 <ul class="actor-movies">
                     {% for movie in movies %}
-                        <li>🎬 {{ movie.title }} <span>({{ movie.release_year }})</span></li>
+                        <li><a href="{% url 'movies:movie_detail_view' movie.id %}">🎬 {{ movie.title }}</a> <span>({{ movie.release_year }})</span></li>
                     {% endfor %}
                 </ul>
             {% else %}

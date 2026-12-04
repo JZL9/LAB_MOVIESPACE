@@ -21,7 +21,7 @@
 
             <div class="form-actions">
                 {% if movie %}
-                    <a href="#" class="btn btn-outline">Cancel</a>
+                    <a href="{% url 'movies:movie_detail_view' movie.id %}" class="btn btn-outline">Cancel</a>
                 {% else %}
                     <a href="{% url 'movies:all_movies_view' %}" class="btn btn-outline">Cancel</a>
                 {% endif %}

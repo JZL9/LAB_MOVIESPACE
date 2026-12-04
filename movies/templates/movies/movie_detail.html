@@ -1,0 +1,40 @@
+{% extends "main/base.html" %}
+
+{% block title %}{{ movie.title }} | MovieSpace{% endblock %}
+
+{% block content %}
+    <section class="movie-detail">
+        <img src="{{ movie.featured_image.url }}" alt="{{ movie.title }}" class="movie-detail-poster">
+
+        <div class="movie-detail-info">
+            <h1>{{ movie.title }}</h1>
+
+            <div class="movie-tags">
+                <span>{{ movie.release_year }}</span>
+                <span>{{ movie.get_category_display }}</span>
+                <span class="tag-accent">{{ movie.get_age_rating_display }}</span>
+            </div>
+
+            <p class="movie-description">{{ movie.description|linebreaksbr }}</p>
+
+            <h3>Cast</h3>
+            {% if cast %}
+                <div class="cast-list">
+                    {% for actor in cast %}
+                        <a href="{% url 'actors:actor_detail_view' actor.id %}" class="cast-item">
+                            <img src="{{ actor.avatar.url }}" alt="{{ actor.name }}">
+                            <span>{{ actor.name }}</span>
+                        </a>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="muted">No cast added yet.</p>
+            {% endif %}
+
+            <div class="detail-actions">
+                <a href="{% url 'movies:update_movie_view' movie.id %}" class="btn btn-outline">✏️ Edit</a>
+                <a href="{% url 'movies:delete_movie_view' movie.id %}" class="btn btn-danger">🗑️ Delete</a>
+            </div>
+        </div>
+    </section>
+{% endblock %}

@@ -37,4 +37,43 @@
             </div>
         </div>
     </section>
+
+    <section class="reviews-section" id="reviews">
+        <div class="reviews-header">
+            <h2>Reviews ({{ reviews|length }})</h2>
+            {% if average_score %}
+                <p class="average-score">⭐ {{ average_score|floatformat:1 }} <span>/ 5</span></p>
+            {% endif %}
+        </div>
+
+        <form method="POST" class="app-form review-form" novalidate>
+            {% csrf_token %}
+            {% for field in review_form %}
+                <div class="form-group">
+                    <label>{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.errors %}
+                        <p class="field-error">{{ field.errors.0 }}</p>
+                    {% endif %}
+                </div>
+            {% endfor %}
+            <button type="submit" class="btn">Post Review</button>
+        </form>
+
+        <div class="review-list">
+            {% for review in reviews %}
+                <div class="review-card">
+                    <div class="review-top">
+                        <span class="stars">
+                            {% for i in "12345" %}{% if forloop.counter <= review.score %}★{% else %}☆{% endif %}{% endfor %}
+                        </span>
+                        <span class="muted">{{ review.created_at|timesince }} ago</span>
+                    </div>
+                    <p>{{ review.text|linebreaksbr }}</p>
+                </div>
+            {% empty %}
+                <p class="muted">No reviews yet. Be the first to review {{ movie.title }}! 🍿</p>
+            {% endfor %}
+        </div>
+    </section>
 {% endblock %}

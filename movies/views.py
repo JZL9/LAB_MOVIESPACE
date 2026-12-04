@@ -1,8 +1,8 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.http import HttpRequest
+from django.db.models import Avg
 from .models import Movie
-from .forms import MovieForm
-
+from .forms import MovieForm, ReviewForm
 
 def all_movies_view(request: HttpRequest):
     movies = Movie.objects.order_by("-release_year")
@@ -25,9 +25,28 @@ def add_movie_view(request: HttpRequest):
 
 def movie_detail_view(request: HttpRequest, movie_id: int):
     movie = get_object_or_404(Movie, pk=movie_id)
-    cast = movie.cast.order_by("name")
-    return render(request, "movies/movie_detail.html", {"movie": movie, "cast": cast})
 
+    if request.method == "POST":
+        review_form = ReviewForm(request.POST)
+        if review_form.is_valid():
+            review = review_form.save(commit=False)
+            review.movie = movie
+            review.save()
+            return redirect("movies:movie_detail_view", movie_id=movie.id)
+    else:
+        review_form = ReviewForm()
+
+    cast = movie.cast.order_by("name")
+    reviews = movie.reviews.order_by("-created_at")
+    average_score = reviews.aggregate(Avg("score"))["score__avg"]
+
+    return render(request, "movies/movie_detail.html", {
+        "movie": movie,
+        "cast": cast,
+        "reviews": reviews,
+        "average_score": average_score,
+        "review_form": review_form,
+    })
 
 def update_movie_view(request: HttpRequest, movie_id: int):
     movie = get_object_or_404(Movie, pk=movie_id)

@@ -5,8 +5,28 @@ from .models import Movie
 from .forms import MovieForm, ReviewForm
 
 def all_movies_view(request: HttpRequest):
-    movies = Movie.objects.order_by("-release_year")
-    return render(request, "movies/all_movies.html", {"movies": movies})
+    query = request.GET.get("q", "").strip()
+    category = request.GET.get("category", "")
+    age = request.GET.get("age", "")
+
+    movies = Movie.objects.all()
+    if query:
+        movies = movies.filter(title__icontains=query)
+    if category in Movie.Category.values:
+        movies = movies.filter(category=category)
+    if age in Movie.AgeRating.values:
+        movies = movies.filter(age_rating=age)
+    movies = movies.order_by("-release_year")
+
+    return render(request, "movies/all_movies.html", {
+        "movies": movies,
+        "total": movies.count(),
+        "query": query,
+        "category": category,
+        "age": age,
+        "categories": Movie.Category.choices,
+        "age_ratings": Movie.AgeRating.choices,
+    })
 
 
 def add_movie_view(request: HttpRequest):

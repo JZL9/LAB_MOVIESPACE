@@ -685,5 +685,13 @@ a {
         max-width: 260px;
         margin: 0 auto;
     }
+
+    .search-bar {
+        flex-wrap: wrap;
+    }
+
+    .search-bar input {
+        flex-basis: 100%;
+    }
 }
 

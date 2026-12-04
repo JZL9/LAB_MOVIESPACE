@@ -4,15 +4,46 @@
 
 {% block content %}
     <div class="page-header">
-        <h1>Movies</h1>
+        <div>
+            <h1>Movies</h1>
+            <p class="muted">{{ total }} movie{{ total|pluralize }}</p>
+        </div>
         <a href="{% url 'movies:add_movie_view' %}" class="btn">+ Add Movie</a>
     </div>
+
+    <form method="GET" action="{% url 'movies:all_movies_view' %}" class="search-bar">
+        <input type="text" name="q" value="{{ query }}" placeholder="Search movies by title...">
+
+        <select name="category">
+            <option value="">All categories</option>
+            {% for value, label in categories %}
+                <option value="{{ value }}" {% if category == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+
+        <select name="age">
+            <option value="">All age ratings</option>
+            {% for value, label in age_ratings %}
+                <option value="{{ value }}" {% if age == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+
+        <button type="submit" class="btn">Search</button>
+
+        {% if query or category or age %}
+            <a href="{% url 'movies:all_movies_view' %}" class="btn btn-outline">Reset</a>
+        {% endif %}
+    </form>
 
     <div class="movies-grid">
         {% for movie in movies %}
             {% include "movies/partials/movie_card.html" %}
         {% empty %}
-            <p class="empty">No movies yet. Add the first one! 🎬</p>
+            {% if query or category or age %}
+                <p class="empty">No movies match your search 🎬 Try different filters.</p>
+            {% else %}
+                <p class="empty">No movies yet. Add the first one! 🎬</p>
+            {% endif %}
         {% endfor %}
     </div>
 {% endblock %}

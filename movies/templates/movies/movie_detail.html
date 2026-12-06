@@ -71,7 +71,7 @@
             {% endif %}
         </div>
 
-        <form method="POST" class="app-form review-form" novalidate>
+        <form method="POST" class="app-form review-form">
             {% csrf_token %}
             {% for field in review_form %}
                 <div class="form-group">

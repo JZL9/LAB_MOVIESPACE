@@ -1,5 +1,6 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.http import HttpRequest
+from django.contrib import messages
 from .models import Actor
 from .forms import ActorForm
 
@@ -18,8 +19,9 @@ def add_actor_view(request: HttpRequest):
     if request.method == "POST":
         form = ActorForm(request.POST, request.FILES)
         if form.is_valid():
-            form.save()
-            return redirect("actors:all_actors_view")
+            actor = form.save()
+            messages.success(request, f"{actor.name} was added successfully.")
+            return redirect("actors:actor_detail_view", actor_id=actor.id)
     else:
         form = ActorForm()
 
@@ -42,6 +44,7 @@ def update_actor_view(request: HttpRequest, actor_id: int):
         form = ActorForm(request.POST, request.FILES, instance=actor)
         if form.is_valid():
             form.save()
+            messages.success(request, f"{actor.name} was updated successfully.")
             return redirect("actors:actor_detail_view", actor_id=actor.id)
     else:
         form = ActorForm(instance=actor)
@@ -57,7 +60,9 @@ def delete_actor_view(request: HttpRequest, actor_id: int):
     actor = get_object_or_404(Actor, pk=actor_id)
 
     if request.method == "POST":
+        name = actor.name
         actor.delete()
+        messages.success(request, f"{name} was deleted.")
         return redirect("actors:all_actors_view")
 
     return render(request, "actors/actor_confirm_delete.html", {"actor": actor})

@@ -6,7 +6,7 @@
     <div class="form-card">
         <h1>{{ page_title }}</h1>
 
-        <form method="POST" enctype="multipart/form-data" class="app-form" novalidate>
+        <form method="POST" enctype="multipart/form-data" class="app-form">
             {% csrf_token %}
 
             {% for field in form %}
@@ -47,7 +47,7 @@
                 </div>
 
                 <form method="POST" action="{% url 'movies:add_gallery_image_view' movie.id %}"
-                      enctype="multipart/form-data" class="app-form gallery-upload" novalidate>
+                      enctype="multipart/form-data" class="app-form gallery-upload">
                     {% csrf_token %}
                     {% for field in gallery_form %}
                         <div class="form-group">

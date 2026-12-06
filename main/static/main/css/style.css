@@ -1116,3 +1116,29 @@ body {
 .logo span {
     animation: neon-flicker 4s infinite;
 }
+
+/* Neon icons */
+.logo i {
+    color: var(--accent-2);
+    text-shadow: var(--glow-cyan);
+    margin-right: 4px;
+}
+
+.section-header h2 i,
+.gallery-section h2 i,
+.gallery-manage h2 i {
+    color: var(--accent);
+    text-shadow: var(--glow-pink);
+    margin-right: 10px;
+    font-size: 0.9em;
+}
+
+.review-movie-link i,
+.actor-movies i {
+    color: var(--accent-2);
+    margin-right: 6px;
+}
+
+.btn i {
+    margin-right: 6px;
+}

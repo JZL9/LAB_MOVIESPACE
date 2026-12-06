@@ -32,15 +32,16 @@
             {% endif %}
 
             <div class="detail-actions">
-                <a href="{% url 'movies:update_movie_view' movie.id %}" class="btn btn-outline">✏️ Edit</a>
-                <a href="{% url 'movies:delete_movie_view' movie.id %}" class="btn btn-danger">🗑️ Delete</a>
+                <a href="{% url 'movies:update_movie_view' movie.id %}" class="btn btn-outline"><i class="fa-solid fa-pen"></i>Edit</a>
+                <a href="{% url 'movies:delete_movie_view' movie.id %}" class="btn btn-danger"><i class="fa-solid fa-trash"></i>Delete</a>
             </div>
         </div>
     </section>
+
     {% with gallery=movie.gallery.all %}
         {% if gallery %}
             <section class="gallery-section">
-                <h2>🖼️ Gallery</h2>
+                <h2><i class="fa-solid fa-images"></i> Gallery</h2>
 
                 <div class="slider-track">
                     {% for item in gallery %}
@@ -50,10 +51,10 @@
                             <span class="slide-counter">{{ forloop.counter }} / {{ gallery|length }}</span>
 
                             {% if not forloop.first %}
-                                <a href="#slide-{{ forloop.counter|add:-1 }}" class="slider-arrow prev" aria-label="Previous image">❮</a>
+                                <a href="#slide-{{ forloop.counter|add:-1 }}" class="slider-arrow prev" aria-label="Previous image"><i class="fa-solid fa-chevron-left"></i></a>
                             {% endif %}
                             {% if not forloop.last %}
-                                <a href="#slide-{{ forloop.counter|add:1 }}" class="slider-arrow next" aria-label="Next image">❯</a>
+                                <a href="#slide-{{ forloop.counter|add:1 }}" class="slider-arrow next" aria-label="Next image"><i class="fa-solid fa-chevron-right"></i></a>
                             {% endif %}
                         </div>
                     {% endfor %}
@@ -66,7 +67,7 @@
         <div class="reviews-header">
             <h2>Reviews ({{ reviews|length }})</h2>
             {% if average_score %}
-                <p class="average-score">⭐ {{ average_score|floatformat:1 }} <span>/ 5</span></p>
+                <p class="average-score"><i class="fa-solid fa-star"></i> {{ average_score|floatformat:1 }} <span>/ 5</span></p>
             {% endif %}
         </div>
 

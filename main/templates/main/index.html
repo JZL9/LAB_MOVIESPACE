@@ -4,7 +4,7 @@
 
 {% block content %}
     <section class="hero">
-        <h1>Welcome to Movie<span>Space</span> 🍿</h1>
+        <h1>Welcome to Movie<span>Space</span></h1>
         <p>Discover movies, explore their casts and share your reviews.</p>
         <div class="hero-actions">
             <a href="{% url 'movies:all_movies_view' %}" class="btn">Browse Movies</a>
@@ -14,7 +14,7 @@
 
     <section class="home-section">
         <div class="section-header">
-            <h2>⭐ Top Rated Movies</h2>
+            <h2><i class="fa-solid fa-star"></i> Top Rated Movies</h2>
             <a href="{% url 'movies:all_movies_view' %}" class="see-all">See all →</a>
         </div>
         <div class="movies-grid">
@@ -28,7 +28,7 @@
 
     <section class="home-section">
         <div class="section-header">
-            <h2>🎭 Top Actors</h2>
+            <h2><i class="fa-solid fa-masks-theater"></i> Top Actors</h2>
             <a href="{% url 'actors:all_actors_view' %}" class="see-all">See all →</a>
         </div>
         <div class="actors-grid">
@@ -42,7 +42,7 @@
 
     <section class="home-section">
         <div class="section-header">
-            <h2>💬 Latest Reviews</h2>
+            <h2><i class="fa-solid fa-comments"></i> Latest Reviews</h2>
         </div>
         <div class="latest-reviews">
             {% for review in latest_reviews %}
@@ -55,7 +55,7 @@
                     </div>
                     <p>{{ review.text|truncatewords:25 }}</p>
                     <a href="{% url 'movies:movie_detail_view' review.movie.id %}" class="review-movie-link">
-                        🎬 {{ review.movie.title }}
+                        <i class="fa-solid fa-clapperboard"></i>{{ review.movie.title }}
                     </a>
                 </div>
             {% empty %}

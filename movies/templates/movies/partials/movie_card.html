@@ -5,4 +5,9 @@
     </div>
     <h3>{{ movie.title }}</h3>
     <p class="movie-meta">{{ movie.release_year }} · {{ movie.get_category_display }}</p>
+
+    {% if movie.avg_score %}
+        <p class="card-rating">⭐ {{ movie.avg_score|floatformat:1 }}</p>
+    {% endif %}
+
 </a>

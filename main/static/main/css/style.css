@@ -734,6 +734,161 @@ a {
     grid-column: 1 / -1;
 }
 
+/* ===== Home hero ===== */
+.hero {
+    text-align: center;
+    padding: 70px 24px;
+    margin-bottom: 56px;
+    border-radius: 16px;
+    background:
+        radial-gradient(circle at top, rgba(245, 197, 24, 0.18), transparent 60%),
+        var(--surface);
+    border: 1px solid var(--border);
+}
+
+.hero h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    line-height: 1.15;
+}
+
+.hero h1 span {
+    color: var(--accent);
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 1.15rem;
+    margin: 12px 0 28px;
+}
+
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+/* ===== Home sections ===== */
+.home-section {
+    margin-bottom: 64px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.section-header h2 {
+    font-size: 1.6rem;
+    font-weight: 800;
+}
+
+.see-all {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.see-all:hover {
+    text-decoration: underline;
+}
+
+.card-rating {
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.latest-reviews {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 14px;
+}
+
+.review-movie-link {
+    display: inline-block;
+    margin-top: 10px;
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.review-movie-link:hover {
+    text-decoration: underline;
+}
+
+/* ===== Gallery slider ===== */
+html {
+    scroll-behavior: smooth;
+}
+
+.slider-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    border-radius: var(--radius);
+}
+
+.slider-track::-webkit-scrollbar {
+    display: none;
+}
+
+.slide {
+    position: relative;
+    flex: 0 0 100%;
+    scroll-snap-align: center;
+    scroll-margin-top: 100px;
+}
+
+.slide img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+.slide-counter {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: rgba(0, 0, 0, 0.7);
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 999px;
+}
+
+.slider-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    font-size: 1.2rem;
+    transition: background 0.2s;
+}
+
+.slider-arrow:hover {
+    background: var(--accent);
+    color: var(--accent-text);
+}
+
+.slider-arrow.prev {
+    left: 14px;
+}
+
+.slider-arrow.next {
+    right: 14px;
+}
+
 /* ===== Responsive ===== */
 @media (max-width: 768px) {
     .navbar-inner {
@@ -778,5 +933,14 @@ a {
     .search-bar input {
         flex-basis: 100%;
     }
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+    }
+
 }
 

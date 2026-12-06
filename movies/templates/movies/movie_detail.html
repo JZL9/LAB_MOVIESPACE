@@ -37,16 +37,25 @@
             </div>
         </div>
     </section>
-
     {% with gallery=movie.gallery.all %}
         {% if gallery %}
             <section class="gallery-section">
                 <h2>🖼️ Gallery</h2>
-                <div class="gallery-grid">
+
+                <div class="slider-track">
                     {% for item in gallery %}
-                        <a href="{{ item.image.url }}" target="_blank">
-                            <img src="{{ item.image.url }}" alt="Gallery image of {{ movie.title }}">
-                        </a>
+                        <div class="slide" id="slide-{{ forloop.counter }}">
+                            <img src="{{ item.image.url }}" alt="Gallery image {{ forloop.counter }} of {{ movie.title }}">
+
+                            <span class="slide-counter">{{ forloop.counter }} / {{ gallery|length }}</span>
+
+                            {% if not forloop.first %}
+                                <a href="#slide-{{ forloop.counter|add:-1 }}" class="slider-arrow prev" aria-label="Previous image">❮</a>
+                            {% endif %}
+                            {% if not forloop.last %}
+                                <a href="#slide-{{ forloop.counter|add:1 }}" class="slider-arrow next" aria-label="Next image">❯</a>
+                            {% endif %}
+                        </div>
                     {% endfor %}
                 </div>
             </section>

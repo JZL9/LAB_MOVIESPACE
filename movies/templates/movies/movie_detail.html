@@ -38,6 +38,21 @@
         </div>
     </section>
 
+    {% with gallery=movie.gallery.all %}
+        {% if gallery %}
+            <section class="gallery-section">
+                <h2>🖼️ Gallery</h2>
+                <div class="gallery-grid">
+                    {% for item in gallery %}
+                        <a href="{{ item.image.url }}" target="_blank">
+                            <img src="{{ item.image.url }}" alt="Gallery image of {{ movie.title }}">
+                        </a>
+                    {% endfor %}
+                </div>
+            </section>
+        {% endif %}
+    {% endwith %}
+
     <section class="reviews-section" id="reviews">
         <div class="reviews-header">
             <h2>Reviews ({{ reviews|length }})</h2>

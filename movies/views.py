@@ -1,8 +1,8 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.http import HttpRequest
 from django.db.models import Avg
-from .models import Movie
-from .forms import MovieForm, ReviewForm
+from .models import Movie, MovieImage
+from .forms import MovieForm, ReviewForm, MovieImageForm
 
 def all_movies_view(request: HttpRequest):
     query = request.GET.get("q", "").strip()
@@ -83,6 +83,8 @@ def update_movie_view(request: HttpRequest, movie_id: int):
         "form": form,
         "movie": movie,
         "page_title": f"Edit {movie.title}",
+        "gallery": movie.gallery.all(),
+        "gallery_form": MovieImageForm(),
     })
 
 
@@ -94,3 +96,34 @@ def delete_movie_view(request: HttpRequest, movie_id: int):
         return redirect("movies:all_movies_view")
 
     return render(request, "movies/movie_confirm_delete.html", {"movie": movie})
+
+def add_gallery_image_view(request: HttpRequest, movie_id: int):
+    movie = get_object_or_404(Movie, pk=movie_id)
+
+    if request.method == "POST":
+        gallery_form = MovieImageForm(request.POST, request.FILES)
+        if gallery_form.is_valid():
+            image = gallery_form.save(commit=False)
+            image.movie = movie
+            image.save()
+        else:
+            return render(request, "movies/movie_form.html", {
+                "form": MovieForm(instance=movie),
+                "movie": movie,
+                "page_title": f"Edit {movie.title}",
+                "gallery": movie.gallery.all(),
+                "gallery_form": gallery_form,
+            })
+
+    return redirect("movies:update_movie_view", movie_id=movie.id)
+
+
+def delete_gallery_image_view(request: HttpRequest, image_id: int):
+    image = get_object_or_404(MovieImage, pk=image_id)
+    movie_id = image.movie.id
+
+    if request.method == "POST":
+        image.image.delete(save=False)
+        image.delete()
+
+    return redirect("movies:update_movie_view", movie_id=movie_id)

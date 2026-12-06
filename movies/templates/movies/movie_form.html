@@ -28,5 +28,39 @@
                 <button type="submit" class="btn">Save</button>
             </div>
         </form>
+        {% if movie %}
+            <section class="gallery-manage">
+                <h2>🖼️ Gallery</h2>
+
+                <div class="gallery-thumbs">
+                    {% for item in gallery %}
+                        <div class="gallery-thumb">
+                            <img src="{{ item.image.url }}" alt="Gallery image of {{ movie.title }}">
+                            <form method="POST" action="{% url 'movies:delete_gallery_image_view' item.id %}">
+                                {% csrf_token %}
+                                <button type="submit" class="thumb-remove" title="Remove image">✕</button>
+                            </form>
+                        </div>
+                    {% empty %}
+                        <p class="muted">No gallery images yet.</p>
+                    {% endfor %}
+                </div>
+
+                <form method="POST" action="{% url 'movies:add_gallery_image_view' movie.id %}"
+                      enctype="multipart/form-data" class="app-form gallery-upload" novalidate>
+                    {% csrf_token %}
+                    {% for field in gallery_form %}
+                        <div class="form-group">
+                            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                            {{ field }}
+                            {% if field.errors %}
+                                <p class="field-error">{{ field.errors.0 }}</p>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                    <button type="submit" class="btn">Upload</button>
+                </form>
+            </section>
+        {% endif %}
     </div>
 {% endblock %}

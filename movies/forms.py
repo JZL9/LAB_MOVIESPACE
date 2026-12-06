@@ -1,5 +1,5 @@
 from django import forms
-from .models import Movie, Review
+from .models import Movie, Review, MovieImage
 
 
 class MovieForm(forms.ModelForm):
@@ -33,7 +33,7 @@ class ReviewForm(forms.ModelForm):
             "score": "Your score",
             "text": "Your review",
         }
-        
+
 class ReviewForm(forms.ModelForm):
     class Meta:
         model = Review
@@ -50,3 +50,9 @@ class ReviewForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields["score"].choices = Review.Score.choices
+
+class MovieImageForm(forms.ModelForm):
+    class Meta:
+        model = MovieImage
+        fields = ["image"]
+        labels = {"image": "Add a gallery image"}

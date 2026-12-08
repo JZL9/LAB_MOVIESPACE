@@ -1163,3 +1163,83 @@ body {
         border-width: 0;
     }
 }
+
+.card-rating.no-rating {
+    color: var(--muted);
+    font-weight: 500;
+    text-shadow: none;
+}
+
+/* ===== Category pills ===== */
+.filters-form {
+    margin-bottom: 32px;
+}
+
+.filters-form .search-bar {
+    margin-bottom: 14px;
+}
+
+.category-pills {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.category-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--card);
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.category-pill input {
+    accent-color: var(--accent);
+}
+
+.category-pill:has(input:checked) {
+    border-color: var(--accent);
+    background: rgba(255, 46, 166, 0.12);
+    box-shadow: 0 0 10px rgba(255, 46, 166, 0.35);
+}
+
+/* ===== Pagination ===== */
+.pagination {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 48px;
+}
+
+.page-link {
+    min-width: 42px;
+    height: 42px;
+    padding: 0 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--card);
+    font-weight: 600;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.page-link:hover {
+    border-color: var(--accent-2);
+    box-shadow: var(--glow-cyan);
+}
+
+.page-link.active {
+    background: linear-gradient(135deg, var(--accent), #b026ff);
+    border-color: transparent;
+    box-shadow: var(--glow-pink);
+}

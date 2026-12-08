@@ -4,27 +4,33 @@ from django.contrib import messages
 from django.db.models import Avg
 from .models import Movie, MovieImage
 from .forms import MovieForm, ReviewForm, MovieImageForm
+from django.core.paginator import Paginator
 
 
 def all_movies_view(request: HttpRequest):
     query = request.GET.get("q", "").strip()
-    category = request.GET.get("category", "")
+    selected_categories = [
+        c for c in request.GET.getlist("category") if c in Movie.Category.values
+    ]
     age = request.GET.get("age", "")
 
-    movies = Movie.objects.all()
+    movies = Movie.objects.annotate(avg_score=Avg("reviews__score"))
     if query:
         movies = movies.filter(title__icontains=query)
-    if category in Movie.Category.values:
-        movies = movies.filter(category=category)
+    if selected_categories:
+        movies = movies.filter(category__in=selected_categories)
     if age in Movie.AgeRating.values:
         movies = movies.filter(age_rating=age)
-    movies = movies.order_by("-release_year")
+    movies = movies.order_by("-release_year", "title")
+
+    paginator = Paginator(movies, 6)
+    page_obj = paginator.get_page(request.GET.get("page"))
 
     return render(request, "movies/all_movies.html", {
-        "movies": movies,
-        "total": movies.count(),
+        "page_obj": page_obj,
+        "total": paginator.count,
         "query": query,
-        "category": category,
+        "selected_categories": selected_categories,
         "age": age,
         "categories": Movie.Category.choices,
         "age_ratings": Movie.AgeRating.choices,

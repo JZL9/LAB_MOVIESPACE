@@ -3,16 +3,25 @@ from django.http import HttpRequest
 from django.contrib import messages
 from .models import Actor
 from .forms import ActorForm
+from django.core.paginator import Paginator
+from django.db.models import Count
 
 
 def all_actors_view(request: HttpRequest):
     query = request.GET.get("q", "").strip()
 
-    actors = Actor.objects.order_by("name")
+    actors = Actor.objects.annotate(movie_count=Count("movies")).order_by("name")
     if query:
         actors = actors.filter(name__icontains=query)
 
-    return render(request, "actors/all_actors.html", {"actors": actors, "query": query})
+    paginator = Paginator(actors, 6)
+    page_obj = paginator.get_page(request.GET.get("page"))
+
+    return render(request, "actors/all_actors.html", {
+        "page_obj": page_obj,
+        "total": paginator.count,
+        "query": query,
+    })
 
 
 def add_actor_view(request: HttpRequest):

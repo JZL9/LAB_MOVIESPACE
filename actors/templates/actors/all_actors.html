@@ -17,7 +17,7 @@
     </form>
 
     <div class="actors-grid">
-        {% for actor in actors %}
+        {% for actor in page_obj %}
             {% include "actors/partials/actor_card.html" %}
         {% empty %}
             {% if query %}
@@ -27,4 +27,5 @@
             {% endif %}
         {% endfor %}
     </div>
+    {% include "main/partials/pagination.html" %}
 {% endblock %}

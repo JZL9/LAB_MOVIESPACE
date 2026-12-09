@@ -31,10 +31,12 @@
                 <p class="muted">No cast added yet.</p>
             {% endif %}
 
+        {% if user.is_staff%}
             <div class="detail-actions">
                 <a href="{% url 'movies:update_movie_view' movie.id %}" class="btn btn-outline"><i class="fa-solid fa-pen"></i>Edit</a>
                 <a href="{% url 'movies:delete_movie_view' movie.id %}" class="btn btn-danger"><i class="fa-solid fa-trash"></i>Delete</a>
             </div>
+        {% endif %}
         </div>
     </section>
 
@@ -71,29 +73,44 @@
             {% endif %}
         </div>
 
-        <form method="POST" class="app-form review-form">
-            {% csrf_token %}
-            {% for field in review_form %}
-                <div class="form-group">
-                    <label>{{ field.label }}</label>
-                    {{ field }}
-                    {% if field.errors %}
-                        <p class="field-error">{{ field.errors.0 }}</p>
-                    {% endif %}
+        {% if user.is_authenticated %}
+            <form method="POST" class="app-form review-form">
+                {% csrf_token %}
+                {% for field in review_form %}
+                    <div class="form-group">
+                        <label>{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.errors %}
+                            <p class="field-error">{{ field.errors.0 }}</p>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+                <button type="submit" class="btn">Post Review</button>
+            </form>
+        {% else %}
+            <div class="login-prompt">
+                <i class="fa-solid fa-lock"></i>
+                <p>Want to share your opinion about <strong>{{ movie.title }}</strong>?</p>
+                <div class="login-prompt-actions">
+                    <a href="{% url 'accounts:login_view' %}?next={{ request.path|urlencode }}" class="btn btn-outline btn-sm">Log in</a>
+                    <a href="{% url 'accounts:signup_view' %}?next={{ request.path|urlencode }}" class="btn btn-sm">Sign up to review</a>
                 </div>
-            {% endfor %}
-            <button type="submit" class="btn">Post Review</button>
-        </form>
+            </div>
+        {% endif %}
 
         <div class="review-list">
             {% for review in reviews %}
                 <div class="review-card">
                     <div class="review-top">
-                        <span class="stars">
-                            {% for i in "12345" %}{% if forloop.counter <= review.score %}★{% else %}☆{% endif %}{% endfor %}
+                        <span class="review-author">
+                            <span class="review-avatar">{% if review.user %}{{ review.user.username|first|upper }}{% else %}?{% endif %}</span>
+                            {% if review.user %}{{ review.user.username }}{% else %}Anonymous{% endif %}
                         </span>
                         <span class="muted">{{ review.created_at|timesince }} ago</span>
                     </div>
+                    <span class="stars">
+                        {% for i in "12345" %}{% if forloop.counter <= review.score %}★{% else %}☆{% endif %}{% endfor %}
+                    </span>
                     <p>{{ review.text|linebreaksbr }}</p>
                 </div>
             {% empty %}

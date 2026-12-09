@@ -1243,3 +1243,170 @@ body {
     border-color: transparent;
     box-shadow: var(--glow-pink);
 }
+
+/* ===== Auth ===== */
+.auth-card {
+    max-width: 440px;
+}
+
+.auth-card h1 {
+    margin-bottom: 4px;
+}
+
+.auth-card .app-form {
+    margin-top: 24px;
+}
+
+.auth-card input[type="password"] {
+    width: 100%;
+    padding: 11px 14px;
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+
+.auth-card input:focus {
+    outline: none;
+    border-color: var(--accent-2);
+}
+
+.auth-card .helptext,
+.auth-card ul {
+    font-size: 0.8rem;
+    color: var(--muted);
+    padding-left: 18px;
+}
+
+.btn-full {
+    width: 100%;
+    padding: 12px;
+}
+
+.auth-switch {
+    text-align: center;
+    margin-top: 20px;
+    color: var(--muted);
+}
+
+.auth-switch a {
+    color: var(--accent-2);
+    font-weight: 600;
+}
+
+/* ===== Navbar user ===== */
+.nav-links {
+    align-items: center;
+}
+
+.nav-user {
+    color: var(--accent-2);
+    font-weight: 600;
+}
+
+.logout-form {
+    display: inline;
+}
+
+.btn-sm {
+    padding: 6px 14px;
+    font-size: 0.85rem;
+}
+
+/* ===== Error message ===== */
+.alert-error {
+    background: rgba(255, 59, 92, 0.1);
+    border: 1px solid var(--danger);
+    color: var(--danger);
+    box-shadow: 0 0 10px rgba(255, 59, 92, 0.5);
+}
+
+.auth-card input[type="email"] {
+    width: 100%;
+    padding: 11px 14px;
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+
+.auth-card .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+/* ===== Review author ===== */
+.review-author {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+}
+
+.review-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--accent), #b026ff);
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    box-shadow: var(--glow-pink);
+}
+
+.review-by {
+    font-size: 0.85rem;
+    margin-top: 4px;
+}
+
+/* ===== Login prompt ===== */
+.login-prompt {
+    text-align: center;
+    padding: 32px 24px;
+    margin-bottom: 36px;
+    border: 1px dashed var(--accent-2);
+    border-radius: var(--radius);
+    background: rgba(33, 230, 255, 0.04);
+}
+
+.login-prompt i {
+    font-size: 1.6rem;
+    color: var(--accent-2);
+    text-shadow: var(--glow-cyan);
+    margin-bottom: 10px;
+}
+
+.login-prompt p {
+    color: var(--muted);
+    margin-bottom: 16px;
+}
+
+.login-prompt strong {
+    color: var(--text);
+}
+
+.login-prompt-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.admin-badge {
+    font-size: 0.65rem;
+    font-weight: 800;
+    padding: 2px 6px;
+    margin-left: 4px;
+    border-radius: 4px;
+    background: var(--accent);
+    color: #fff;
+    box-shadow: var(--glow-pink);
+    vertical-align: middle;
+}

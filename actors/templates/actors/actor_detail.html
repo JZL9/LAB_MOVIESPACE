@@ -24,10 +24,12 @@
                 <p class="muted">No movies yet.</p>
             {% endif %}
 
+        {% if user.is_staff %}
             <div class="detail-actions">
                 <a href="{% url 'actors:update_actor_view' actor.id %}" class="btn btn-outline"><i class="fa-solid fa-pen"></i>Edit</a>
                 <a href="{% url 'actors:delete_actor_view' actor.id %}" class="btn btn-danger"><i class="fa-solid fa-trash"></i>Delete</a>
             </div>
+        {% endif %}
         </div>
     </section>
 {% endblock %}

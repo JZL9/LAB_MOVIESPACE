@@ -11,6 +11,8 @@ from PIL import Image
 from .models import Profile
 from django.shortcuts import get_object_or_404
 from django.contrib.auth.decorators import login_required
+from django.db import transaction
+from django.core.files.storage import default_storage
 
 
 
@@ -101,14 +103,15 @@ def signup_view(request: HttpRequest):
                 errors["avatar"] = "Please upload a valid image file."
 
         if not errors:
-            user = User.objects.create_user(
-                username=data["username"],
-                email=data["email"],
-                password=password,
-                first_name=data["first_name"],
-                last_name=data["last_name"],
-            )
-            Profile.objects.create(user=user, birth_date=birth_date, avatar=avatar)
+            with transaction.atomic():
+                user = User.objects.create_user(
+                    username=data["username"],
+                    email=data["email"],
+                    password=password,
+                    first_name=data["first_name"],
+                    last_name=data["last_name"],
+                )
+                Profile.objects.create(user=user, birth_date=birth_date, avatar=avatar)
 
             login(request, user)
             messages.success(request, f"Welcome to MovieSpace, {user.username}!")
@@ -183,18 +186,24 @@ def edit_profile_view(request: HttpRequest):
             errors["avatar"] = "Please upload a valid image file."
 
         if not errors:
+            old_avatar_name = profile.avatar.name
+
             user.first_name = first_name
             user.last_name = last_name
             user.email = email
-            user.save()
 
             profile.birth_date = birth_date
             if avatar:
-                profile.avatar.delete(save=False)
                 profile.avatar = avatar
             elif remove_avatar:
-                profile.avatar.delete(save=False)
-            profile.save()
+                profile.avatar = ""
+
+            with transaction.atomic():
+                user.save()
+                profile.save()
+
+                if old_avatar_name and (avatar or remove_avatar):
+                    transaction.on_commit(lambda: default_storage.delete(old_avatar_name))
 
             messages.success(request, "Your profile has been updated.")
             return redirect("accounts:profile_view", username=user.username)

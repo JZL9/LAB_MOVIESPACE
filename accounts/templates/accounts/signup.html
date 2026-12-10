@@ -7,7 +7,7 @@
         <h1>Create an Account</h1>
         <p class="muted">Join MovieSpace to review your favorite movies.</p>
 
-        <form method="POST" class="app-form">
+        <form method="POST" class="app-form" enctype="multipart/form-data">
             {% csrf_token %}
             <input type="hidden" name="next" value="{{ next }}">
 
@@ -32,6 +32,18 @@
                 <label for="email">Email</label>
                 <input type="email" id="email" name="email" value="{{ data.email }}">
             </div>
+
+            <div class="form-group">
+                <label for="birth_date">Birth date</label>
+                <input type="date" id="birth_date" name="birth_date" value="{{ data.birth_date }}" max="{{ today }}" required>
+                {% if errors.birth_date %}<p class="field-error">{{ errors.birth_date }}</p>{% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="avatar">Profile picture <span class="muted">(optional)</span></label>
+                <input type="file" id="avatar" name="avatar" accept="image/*">
+                {% if errors.avatar %}<p class="field-error">{{ errors.avatar }}</p>{% endif %}
+            </div>            
 
             <div class="form-group">
                 <label for="password">Password</label>

@@ -76,7 +76,7 @@ def movie_detail_view(request: HttpRequest, movie_id: int):
         review_form = ReviewForm()
 
     cast = movie.cast.order_by("name")
-    reviews = movie.reviews.select_related("user").order_by("-created_at")
+    reviews = movie.reviews.select_related("user__profile").order_by("-created_at")
     average_score = reviews.aggregate(Avg("score"))["score__avg"]
 
     return render(request, "movies/movie_detail.html", {

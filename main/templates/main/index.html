@@ -54,7 +54,17 @@
                         <span class="muted">{{ review.created_at|timesince }} ago</span>
                     </div>
                     <p>{{ review.text|truncatewords:25 }}</p>
-                    <p class="muted review-by">by {% if review.user %}{{ review.user.username }}{% else %}Anonymous{% endif %}</p>
+                    <p class="muted review-by">
+                        by
+                        {% if review.user %}
+                            <a href="{% url 'accounts:profile_view' review.user.username %}" class="review-author">
+                                {% include "accounts/avatar.html" with person=review.user size="sm" %}
+                                {{ review.user.username }}
+                            </a>
+                        {% else %}
+                            Anonymous
+                        {% endif %}
+                    </p>
                     <a href="{% url 'movies:movie_detail_view' review.movie.id %}" class="review-movie-link">
                         <i class="fa-solid fa-clapperboard"></i>{{ review.movie.title }}
                     </a>

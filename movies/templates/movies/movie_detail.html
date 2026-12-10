@@ -31,7 +31,7 @@
                 <p class="muted">No cast added yet.</p>
             {% endif %}
 
-        {% if user.is_staff%}
+        {% if user.is_staff %}
             <div class="detail-actions">
                 <a href="{% url 'movies:update_movie_view' movie.id %}" class="btn btn-outline"><i class="fa-solid fa-pen"></i>Edit</a>
                 <a href="{% url 'movies:delete_movie_view' movie.id %}" class="btn btn-danger"><i class="fa-solid fa-trash"></i>Delete</a>
@@ -102,10 +102,17 @@
             {% for review in reviews %}
                 <div class="review-card">
                     <div class="review-top">
-                        <span class="review-author">
-                            <span class="review-avatar">{% if review.user %}{{ review.user.username|first|upper }}{% else %}?{% endif %}</span>
-                            {% if review.user %}{{ review.user.username }}{% else %}Anonymous{% endif %}
-                        </span>
+                        {% if review.user %}
+                            <a href="{% url 'accounts:profile_view' review.user.username %}" class="review-author">
+                                {% include "accounts/avatar.html" with person=review.user size="md" %}
+                                {{ review.user.username }}
+                            </a>
+                        {% else %}
+                            <span class="review-author">
+                                <span class="avatar avatar-md avatar-letter">?</span>
+                                Anonymous
+                            </span>
+                        {% endif %}
                         <span class="muted">{{ review.created_at|timesince }} ago</span>
                     </div>
                     <span class="stars">

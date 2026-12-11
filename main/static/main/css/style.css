@@ -1523,3 +1523,19 @@ body {
 .review-author:hover { color: var(--accent-2); }
 
 .review-by { display: flex; align-items: center; gap: 6px; }
+
+.badge-editor { background: var(--accent-2); color: #0a0a12; }
+.badge-mod { background: #ffd23f; color: #0a0a12; }
+
+.review-delete-form { margin-top: 12px; text-align: right; }
+
+.confirm-review {
+    margin: 20px 0;
+    padding: 16px 18px;
+    text-align: left;
+    background: var(--bg);
+    border-left: 3px solid #ff4d6d;
+    border-radius: 10px;
+}
+
+.confirm-meta { margin: 0 0 6px; }

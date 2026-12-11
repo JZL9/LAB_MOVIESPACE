@@ -2,11 +2,11 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.http import HttpRequest
 from django.contrib import messages
 from django.db.models import Avg
-from .models import Movie, MovieImage
+from .models import Movie, MovieImage, Review
 from .forms import MovieForm, ReviewForm, MovieImageForm
 from django.core.paginator import Paginator
 from django.urls import reverse
-from .decorators import admin_required
+from .decorators import perm_required
 
 
 def all_movies_view(request: HttpRequest):
@@ -39,7 +39,7 @@ def all_movies_view(request: HttpRequest):
     })
 
 
-@admin_required
+@perm_required("movies.add_movie")
 def add_movie_view(request: HttpRequest):
     if request.method == "POST":
         form = MovieForm(request.POST, request.FILES)
@@ -88,7 +88,7 @@ def movie_detail_view(request: HttpRequest, movie_id: int):
     })
 
 
-@admin_required
+@perm_required("movies.change_movie")
 def update_movie_view(request: HttpRequest, movie_id: int):
     movie = get_object_or_404(Movie, pk=movie_id)
 
@@ -110,7 +110,7 @@ def update_movie_view(request: HttpRequest, movie_id: int):
     })
 
 
-@admin_required
+@perm_required("movies.delete_movie")
 def delete_movie_view(request: HttpRequest, movie_id: int):
     movie = get_object_or_404(Movie, pk=movie_id)
 
@@ -123,7 +123,7 @@ def delete_movie_view(request: HttpRequest, movie_id: int):
     return render(request, "movies/movie_confirm_delete.html", {"movie": movie})
 
 
-@admin_required
+@perm_required("movies.add_movieimage")
 def add_gallery_image_view(request: HttpRequest, movie_id: int):
     movie = get_object_or_404(Movie, pk=movie_id)
 
@@ -146,7 +146,7 @@ def add_gallery_image_view(request: HttpRequest, movie_id: int):
     return redirect("movies:update_movie_view", movie_id=movie.id)
 
 
-@admin_required
+@perm_required("movies.delete_movieimage")
 def delete_gallery_image_view(request: HttpRequest, image_id: int):
     image = get_object_or_404(MovieImage, pk=image_id)
     movie_id = image.movie.id
@@ -157,3 +157,15 @@ def delete_gallery_image_view(request: HttpRequest, image_id: int):
         messages.success(request, "Image removed from the gallery.")
 
     return redirect("movies:update_movie_view", movie_id=movie_id)
+
+@perm_required("movies.delete_review")
+def delete_review_view(request: HttpRequest, review_id: int):
+    review = get_object_or_404(Review.objects.select_related("movie", "user"), pk=review_id)
+    movie_id = review.movie.id
+
+    if request.method == "POST":
+        review.delete()
+        messages.success(request, "The review was deleted.")
+        return redirect(f"{reverse('movies:movie_detail_view', args=[movie_id])}#reviews")
+
+    return render(request, "movies/review_confirm_delete.html", {"review": review})

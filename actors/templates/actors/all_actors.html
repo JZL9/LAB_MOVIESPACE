@@ -5,9 +5,9 @@
 {% block content %}
     <div class="page-header">
         <h1>Actors</h1>
-    {% if user.is_staff %}
-        <a href="{% url 'actors:add_actor_view' %}" class="btn">+ Add Actor</a>
-    {% endif %}
+        {% if perms.actors.add_actor %}
+            <a href="{% url 'actors:add_actor_view' %}" class="btn">+ Add Actor</a>
+        {% endif %}
     </div>
 
     <form method="GET" action="{% url 'actors:all_actors_view' %}" class="search-bar">

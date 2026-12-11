@@ -5,7 +5,7 @@ from .models import Actor
 from .forms import ActorForm
 from django.core.paginator import Paginator
 from django.db.models import Count
-from movies.decorators import admin_required
+from movies.decorators import perm_required
 
 
 def all_actors_view(request: HttpRequest):
@@ -25,7 +25,7 @@ def all_actors_view(request: HttpRequest):
     })
 
 
-@admin_required
+@perm_required("actors.add_actor")
 def add_actor_view(request: HttpRequest):
     if request.method == "POST":
         form = ActorForm(request.POST, request.FILES)
@@ -48,7 +48,7 @@ def actor_detail_view(request: HttpRequest, actor_id: int):
     return render(request, "actors/actor_detail.html", {"actor": actor, "movies": movies})
 
 
-@admin_required
+@perm_required("actors.change_actor")
 def update_actor_view(request: HttpRequest, actor_id: int):
     actor = get_object_or_404(Actor, pk=actor_id)
 
@@ -68,7 +68,7 @@ def update_actor_view(request: HttpRequest, actor_id: int):
     })
 
 
-@admin_required
+@perm_required("actors.delete_actor")
 def delete_actor_view(request: HttpRequest, actor_id: int):
     actor = get_object_or_404(Actor, pk=actor_id)
 

@@ -31,10 +31,14 @@
                 <p class="muted">No cast added yet.</p>
             {% endif %}
 
-        {% if user.is_staff %}
+        {% if perms.movies.change_movie or perms.movies.delete_movie %}
             <div class="detail-actions">
-                <a href="{% url 'movies:update_movie_view' movie.id %}" class="btn btn-outline"><i class="fa-solid fa-pen"></i>Edit</a>
-                <a href="{% url 'movies:delete_movie_view' movie.id %}" class="btn btn-danger"><i class="fa-solid fa-trash"></i>Delete</a>
+                {% if perms.movies.change_movie %}
+                    <a href="{% url 'movies:update_movie_view' movie.id %}" class="btn btn-outline"><i class="fa-solid fa-pen"></i>Edit</a>
+                {% endif %}
+                {% if perms.movies.delete_movie %}
+                    <a href="{% url 'movies:delete_movie_view' movie.id %}" class="btn btn-danger"><i class="fa-solid fa-trash"></i>Delete</a>
+                {% endif %}
             </div>
         {% endif %}
         </div>
@@ -119,6 +123,13 @@
                         {% for i in "12345" %}{% if forloop.counter <= review.score %}★{% else %}☆{% endif %}{% endfor %}
                     </span>
                     <p>{{ review.text|linebreaksbr }}</p>
+                    {% if perms.movies.delete_review %}
+                        <div class="review-delete-form">
+                            <a href="{% url 'movies:delete_review_view' review.id %}" class="btn btn-danger btn-sm">
+                                <i class="fa-solid fa-trash"></i> Delete
+                            </a>
+                        </div>
+                    {% endif %}
                 </div>
             {% empty %}
                 <p class="muted">No reviews yet. Be the first to review {{ movie.title }}! 🍿</p>
